@@ -1,0 +1,93 @@
+#!/bin/bash
+#
+# postinstall — ตัวติดตั้ง macOS (Installer) รันไฟล์นี้หลังวางไฟล์เสร็จ ด้วยสิทธิ์ root
+#
+# งานของสคริปต์:
+#   1) หาผู้ใช้ที่ล็อกอินอยู่หน้าจอ
+#   2) คัดลอก manifest ไปที่โฟลเดอร์ sideload ของ Word ในนามผู้ใช้คนนั้น
+#        ~/Library/Containers/com.microsoft.Word/Data/Documents/wef/
+#   3) ถ้าคัดลอกไม่ได้ (เช่น macOS บล็อกการเข้าถึงข้อมูลของแอปอื่น หรือยังไม่เคยเปิด Word)
+#      จะแสดงข้อความ และเปิด Finder ไปที่ install.command ให้ผู้ใช้ดับเบิลคลิกเอง
+#
+# สคริปต์นี้จบด้วย exit 0 เสมอ เพื่อไม่ให้การติดตั้งทั้งหมดล้มเหลว
+
+SUPPORT_DIR="/Library/Application Support/ThaiMath"
+MANIFEST="$SUPPORT_DIR/manifest.xml"
+TARGET_NAME="thaimath.manifest.xml"
+LOG="/Library/Logs/ThaiMath-install.log"
+
+log() {
+  echo "$(date '+%Y-%m-%d %H:%M:%S') $*" >> "$LOG"
+}
+
+# ทำคำสั่งในนามผู้ใช้ที่ล็อกอินอยู่
+as_user() {
+  launchctl asuser "$USER_ID" sudo -u "$CONSOLE_USER" "$@"
+}
+
+show_message() {
+  # $1 = ข้อความ
+  as_user /usr/bin/osascript \
+    -e 'on run argv' \
+    -e 'display dialog (item 1 of argv) with title "ThaiMath" buttons {"OK"} default button "OK" giving up after 300' \
+    -e 'end run' "$1" >/dev/null 2>&1
+}
+
+fallback() {
+  # $1 = เหตุผล (บันทึกใน log)
+  log "fallback: $1"
+  show_message "ติดตั้งไฟล์ ThaiMath แล้ว แต่ยังเพิ่มปลั๊กอินเข้า Word ให้อัตโนมัติไม่ได้ ($1)
+
+ขั้นตอนต่อไป:
+1. เปิด Microsoft Word 1 ครั้ง แล้วปิด (⌘Q)
+2. ดับเบิลคลิกไฟล์ install.command ในหน้าต่าง Finder ที่เปิดขึ้น
+3. ถ้า macOS ถามว่า Terminal ขอเข้าถึงข้อมูลของแอปอื่น ให้กด Allow
+
+ThaiMath was installed, but it could not be added to Word automatically. Open Word once, quit it, then double-click install.command."
+  as_user /usr/bin/open -R "$SUPPORT_DIR/install.command" >/dev/null 2>&1
+  exit 0
+}
+
+log "postinstall start"
+
+if [ ! -f "$MANIFEST" ]; then
+  log "manifest not found at $MANIFEST"
+  exit 0
+fi
+
+# ผู้ใช้ที่ล็อกอินอยู่หน้าจอ
+CONSOLE_USER="$(/usr/bin/stat -f%Su /dev/console 2>/dev/null)"
+if [ -z "$CONSOLE_USER" ] || [ "$CONSOLE_USER" = "root" ] || [ "$CONSOLE_USER" = "loginwindow" ]; then
+  log "no console user (got '$CONSOLE_USER'); user must run install.command"
+  exit 0
+fi
+USER_ID="$(/usr/bin/id -u "$CONSOLE_USER")"
+USER_HOME="$(/usr/bin/dscl . -read "/Users/$CONSOLE_USER" NFSHomeDirectory 2>/dev/null | /usr/bin/awk '{print $2}')"
+if [ -z "$USER_HOME" ] || [ ! -d "$USER_HOME" ]; then
+  log "home folder not found for $CONSOLE_USER"
+  fallback "ไม่พบโฟลเดอร์ผู้ใช้"
+fi
+log "console user: $CONSOLE_USER ($USER_ID) home: $USER_HOME"
+
+WORD_CONTAINER="$USER_HOME/Library/Containers/com.microsoft.Word"
+WEF_DIR="$WORD_CONTAINER/Data/Documents/wef"
+
+# ถ้ายังไม่เคยเปิด Word เลย โฟลเดอร์ Container จะยังไม่มี
+# ไม่สร้างเอง เพราะ macOS ต้องเป็นผู้สร้าง Container ของแอปให้ถูกต้อง
+if ! as_user /bin/test -d "$WORD_CONTAINER/Data"; then
+  fallback "ยังไม่เคยเปิด Word บนบัญชีนี้"
+fi
+
+if as_user /bin/mkdir -p "$WEF_DIR" >>"$LOG" 2>&1 &&
+   as_user /bin/cp "$MANIFEST" "$WEF_DIR/$TARGET_NAME" >>"$LOG" 2>&1 &&
+   as_user /usr/bin/cmp -s "$MANIFEST" "$WEF_DIR/$TARGET_NAME"; then
+  log "copied manifest to $WEF_DIR/$TARGET_NAME"
+  show_message "ติดตั้ง ThaiMath เรียบร้อย
+
+ปิด Word ให้สนิท (⌘Q) แล้วเปิดใหม่ จากนั้นไปที่แท็บ Home ▸ Add-ins แล้วเลือก ThaiMath
+
+ThaiMath is installed. Quit Word completely (⌘Q) and open it again, then choose Home ▸ Add-ins ▸ ThaiMath."
+  exit 0
+fi
+
+fallback "macOS ไม่อนุญาตให้ตัวติดตั้งเขียนไฟล์ในโฟลเดอร์ของ Word"
