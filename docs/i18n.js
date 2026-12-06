@@ -45,7 +45,10 @@
       canceled: 'ยกเลิกการแก้ไขแล้ว',
       renumbered: 'เรียงเลขสมการใหม่แล้ว: {n} สมการ',
       error: 'เกิดข้อผิดพลาด: {msg}',
-      equationGone: 'ไม่พบสมการเดิมในเอกสาร (อาจถูกลบไปแล้ว) กด "ยกเลิกการแก้ไข" แล้วแทรกใหม่'
+      equationGone: 'ไม่พบสมการเดิมในเอกสาร (อาจถูกลบไปแล้ว) กด "ยกเลิกการแก้ไข" แล้วแทรกใหม่',
+      latexError: 'สมการไม่ถูกต้อง: {msg}',
+      renderFailed: 'สร้างรูปสมการไม่สำเร็จ ลองปิดแผงแล้วเปิดใหม่',
+      latexNotFound: 'ไม่พบโค้ดของสมการนี้ (ข้อความแทนรูปถูกลบหรือแก้ไป) จึงเปิดแก้ไขไม่ได้'
     },
     en: {
       appTitle: 'ThaiMath',
@@ -85,7 +88,10 @@
       canceled: 'Editing canceled',
       renumbered: 'Renumbered {n} equations',
       error: 'Error: {msg}',
-      equationGone: 'The original equation is no longer in the document. Click "Cancel editing" and insert it again.'
+      equationGone: 'The original equation is no longer in the document. Click "Cancel editing" and insert it again.',
+      latexError: 'Invalid equation: {msg}',
+      renderFailed: 'Could not create the equation image. Try closing and reopening the pane.',
+      latexNotFound: 'The code of this equation was not found (its alt text was removed or changed), so it cannot be edited.'
     }
   };
 

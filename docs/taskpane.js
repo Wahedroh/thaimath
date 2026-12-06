@@ -1,14 +1,14 @@
 /*
  * taskpane.js — การทำงานของแผง ThaiMath
- * ต้องโหลดหลัง mathlive.min.js, i18n.js, palette.js, convert.js และ word.js
+ * ต้องโหลดหลัง mathlive.min.js, i18n.js, palette.js, convert.js, word.js, MathJax และ render.js
  */
 (function () {
   'use strict';
 
   var I = window.ThaiMathI18n;
   var P = window.ThaiMathPalette;
-  var C = window.ThaiMathConvert;
   var WD = window.ThaiMathWord;
+  var RD = window.ThaiMathRender;
 
   var state = {
     mode: 'inline',      // รูปแบบที่เลือกอยู่: inline | display | numbered
@@ -33,6 +33,18 @@
     if (window.console) console.error(err);
     if (code === 'EQUATION_GONE' || code === 'EQUATION_NOT_FOUND_AFTER_INSERT' || code === 'TABLE_NOT_FOUND') {
       setStatus(I.t('equationGone'), 'err');
+      return;
+    }
+    if (code === 'LATEX_ERROR') {
+      setStatus(I.t('latexError', { msg: err.detail || '' }), 'err');
+      return;
+    }
+    if (code === 'IMAGE_RENDER_FAILED' || code === 'MATHJAX_NOT_LOADED') {
+      setStatus(I.t('renderFailed'), 'err');
+      return;
+    }
+    if (code === 'LATEX_NOT_FOUND') {
+      setStatus(I.t('latexNotFound'), 'err');
       return;
     }
     var detail = code;
@@ -159,26 +171,22 @@
     if (state.busy || !requireWord()) return;
     var latex = currentLatex();
     if (!latex) { setStatus(I.t('empty'), 'err'); return; }
-    var omml;
-    try {
-      omml = C.latexToOmml(latex);
-    } catch (e) {
-      showError(e);
-      return;
-    }
     setBusy(true);
-    var job;
-    if (state.editing) {
-      job = WD.updateEquation(state.editing.id, state.editing.mode, state.mode, latex, omml).then(function () {
-        setStatus(I.t('updated'), 'ok');
-        leaveEditing();
-      });
-    } else {
-      job = WD.insertEquation(latex, state.mode, omml).then(function () {
+    // วาดสมการเป็นรูปแบบ LaTeX ตามขนาดตัวอักษรตรงเคอร์เซอร์ แล้วจึงแทรกลง Word
+    var job = WD.getFontSize().then(function (fontPt) {
+      return RD.render(latex, { display: state.mode !== 'inline', fontPt: fontPt });
+    }).then(function (img) {
+      if (state.editing) {
+        return WD.updateEquation(state.editing.id, state.editing.mode, state.mode, latex, img).then(function () {
+          setStatus(I.t('updated'), 'ok');
+          leaveEditing();
+        });
+      }
+      return WD.insertEquation(latex, state.mode, img).then(function () {
         setStatus(I.t('inserted'), 'ok');
         mf.value = '';
       });
-    }
+    });
     job.catch(showError).then(function () {
       setBusy(false);
       mf.focus();
@@ -197,7 +205,7 @@
       setMode(r.mode);
       mf.value = r.latex;
       enterEditingUi();
-      setStatus(I.t(r.source === 'store' ? 'loadedFromStore' : 'loadedFromOmml'), r.source === 'store' ? 'ok' : '');
+      setStatus(I.t(r.source === 'omml' ? 'loadedFromOmml' : 'loadedFromStore'), r.source === 'omml' ? '' : 'ok');
     }).catch(showError).then(function () {
       setBusy(false);
       mf.focus();
