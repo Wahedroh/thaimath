@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ThaiMath - Word add-in manifest (XML manifest)
+  ถ้าเปลี่ยนชื่อบัญชี GitHub หรือชื่อ repo ให้แก้ทุกบรรทัดที่มี https://wahedroh.github.io/thaimath/
+  ห้ามเปลี่ยน <Id> หลังแจกไปแล้ว เพราะ Word ใช้ Id นี้แยกแยะปลั๊กอิน
+-->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>c801311b-c1de-4894-902d-c1a0aef5b854</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>ThaiMath</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="ThaiMath">
+    <Override Locale="th-TH" Value="ThaiMath"/>
+  </DisplayName>
+  <Description DefaultValue="Write and insert math equations as native Word equations, with Thai text support.">
+    <Override Locale="th-TH" Value="เขียนและแทรกสมการคณิตศาสตร์เป็นสมการของ Word รองรับข้อความภาษาไทย"/>
+  </Description>
+  <IconUrl DefaultValue="https://wahedroh.github.io/thaimath/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://wahedroh.github.io/thaimath/assets/icon-80.png"/>
+  <SupportUrl DefaultValue="https://github.com/wahedroh/thaimath"/>
+  <AppDomains>
+    <AppDomain>https://wahedroh.github.io</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Document"/>
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="WordApi" MinVersion="1.3"/>
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://wahedroh.github.io/thaimath/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title"/>
+            <Description resid="GetStarted.Description"/>
+            <LearnMoreUrl resid="Support.Url"/>
+          </GetStarted>
+          <FunctionFile resid="Commands.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <CustomTab id="ThaiMath.Tab">
+              <Group id="ThaiMath.Group">
+                <Label resid="Group.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16"/>
+                  <bt:Image size="32" resid="Icon.32"/>
+                  <bt:Image size="80" resid="Icon.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="ThaiMath.OpenEditor">
+                  <Label resid="Open.Label"/>
+                  <Supertip>
+                    <Title resid="Open.Label"/>
+                    <Description resid="Open.Tooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16"/>
+                    <bt:Image size="32" resid="Icon.32"/>
+                    <bt:Image size="80" resid="Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>ThaiMathPane</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="ThaiMath.Renumber">
+                  <Label resid="Renumber.Label"/>
+                  <Supertip>
+                    <Title resid="Renumber.Label"/>
+                    <Description resid="Renumber.Tooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16"/>
+                    <bt:Image size="32" resid="Icon.32"/>
+                    <bt:Image size="80" resid="Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>renumberEquations</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+              <Label resid="Tab.Label"/>
+            </CustomTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16" DefaultValue="https://wahedroh.github.io/thaimath/assets/icon-16.png"/>
+        <bt:Image id="Icon.32" DefaultValue="https://wahedroh.github.io/thaimath/assets/icon-32.png"/>
+        <bt:Image id="Icon.80" DefaultValue="https://wahedroh.github.io/thaimath/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://wahedroh.github.io/thaimath/taskpane.html"/>
+        <bt:Url id="Commands.Url" DefaultValue="https://wahedroh.github.io/thaimath/commands.html"/>
+        <bt:Url id="Support.Url" DefaultValue="https://github.com/wahedroh/thaimath"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Tab.Label" DefaultValue="ThaiMath"/>
+        <bt:String id="Group.Label" DefaultValue="Equations">
+          <bt:Override Locale="th-TH" Value="สมการ"/>
+        </bt:String>
+        <bt:String id="Open.Label" DefaultValue="Equation Editor">
+          <bt:Override Locale="th-TH" Value="ตัวแก้ไขสมการ"/>
+        </bt:String>
+        <bt:String id="Renumber.Label" DefaultValue="Renumber Equations">
+          <bt:Override Locale="th-TH" Value="เรียงเลขสมการใหม่"/>
+        </bt:String>
+        <bt:String id="GetStarted.Title" DefaultValue="ThaiMath is ready">
+          <bt:Override Locale="th-TH" Value="ThaiMath พร้อมใช้งาน"/>
+        </bt:String>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="Open.Tooltip" DefaultValue="Open the ThaiMath panel to write, insert and edit equations.">
+          <bt:Override Locale="th-TH" Value="เปิดแผง ThaiMath เพื่อเขียน แทรก และแก้ไขสมการ"/>
+        </bt:String>
+        <bt:String id="Renumber.Tooltip" DefaultValue="Renumber all numbered equations (1), (2), ... in document order.">
+          <bt:Override Locale="th-TH" Value="เรียงเลขสมการแบบมีเลขกำกับทั้งเอกสารใหม่เป็น (1), (2), ... ตามลำดับ"/>
+        </bt:String>
+        <bt:String id="GetStarted.Description" DefaultValue="Open the ThaiMath tab on the ribbon and click Equation Editor.">
+          <bt:Override Locale="th-TH" Value="ไปที่แท็บ ThaiMath บน Ribbon แล้วคลิก ตัวแก้ไขสมการ"/>
+        </bt:String>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
