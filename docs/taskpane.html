@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ThaiMath</title>
+
+  <!-- Office.js ต้องโหลดจากเซิร์ฟเวอร์ของ Microsoft เท่านั้น -->
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+
+  <!-- MathLive 0.111.4 เก็บไว้ใน repository นี้ (ไม่โหลดจาก CDN) -->
+  <link rel="stylesheet" href="vendor/mathlive/mathlive-fonts.css">
+  <link rel="stylesheet" href="vendor/mathlive/mathlive-static.css">
+  <script src="vendor/mathlive/mathlive.min.js"></script>
+
+  <link rel="stylesheet" href="taskpane.css">
+  <script src="i18n.js"></script>
+  <script src="palette.js"></script>
+  <script src="convert.js"></script>
+  <script src="word.js"></script>
+  <script src="taskpane.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1 data-i18n="appTitle">ThaiMath</h1>
+    <button id="langBtn" class="lang" type="button" data-i18n="langButton" data-i18n-title="langButtonTitle">EN</button>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+  <section class="palette" id="palette" role="tabpanel"></section>
+
+  <section class="editor">
+    <div class="editor-head">
+      <label for="mfHost" data-i18n="editorLabel">สมการ</label>
+      <div class="editor-tools">
+        <button id="textModeBtn" type="button" class="toggle" data-i18n="textMode" data-i18n-title="textModeTitle">ก ข้อความ</button>
+        <button id="clearBtn" type="button" class="ghost" data-i18n="clear">ล้าง</button>
+      </div>
+    </div>
+    <div id="editingBanner" class="banner" hidden data-i18n="editingBanner">กำลังแก้ไขสมการที่เลือก</div>
+    <div id="mfHost" class="mf-host"></div>
+  </section>
+
+  <section class="modes" role="radiogroup">
+    <span class="modes-label" data-i18n="modeLabel">รูปแบบ</span>
+    <label><input type="radio" name="mode" value="inline" checked> <span data-i18n="mode_inline">ในบรรทัด</span> <kbd>⌃1</kbd></label>
+    <label><input type="radio" name="mode" value="display"> <span data-i18n="mode_display">แยกบรรทัด</span> <kbd>⌃2</kbd></label>
+    <label><input type="radio" name="mode" value="numbered"> <span data-i18n="mode_numbered">มีเลขกำกับ</span> <kbd>⌃3</kbd></label>
+  </section>
+
+  <section class="actions">
+    <button id="insertBtn" type="button" class="primary"><span id="insertLabel" data-i18n="insert">แทรกสมการ</span> <kbd>⌘↩</kbd></button>
+    <button id="cancelBtn" type="button" hidden><span data-i18n="cancelEdit">ยกเลิกการแก้ไข</span> <kbd>Esc</kbd></button>
+    <button id="editBtn" type="button" data-i18n="editSelected">แก้ไขสมการที่เลือก</button>
+    <button id="renumberBtn" type="button" data-i18n="renumber">เรียงเลขสมการใหม่</button>
+  </section>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <p class="hint" data-i18n="shortcuts"></p>
+</body>
+</html>
