@@ -65,6 +65,30 @@
     $('mfHost').appendChild(mf);
     mf.addEventListener('mode-change', updateTextModeButton);
     mf.addEventListener('focus', updateTextModeButton);
+    if (mf.shadowRoot && window.MutationObserver) {
+      new MutationObserver(function () { joinThaiMarks(mf.shadowRoot); })
+        .observe(mf.shadowRoot, { childList: true, subtree: true, characterData: true });
+    }
+  }
+
+  // MathLive วาดอักษรในโหมดข้อความเป็นชิ้นละ 1 ตัว แต่ WebKit (Word for Mac) ไม่รวมสระบน/ล่าง
+  // และวรรณยุกต์เข้ากับพยัญชนะที่อยู่คนละชิ้น จึงเห็นเป็น ก◌่ ฟังก์ชันนี้ย้ายเครื่องหมายเหล่านี้
+  // ไปต่อท้ายชิ้นก่อนหน้า (แก้เฉพาะการแสดงผลในช่องแก้ไข ไม่เปลี่ยนโค้ด LaTeX)
+  var THAI_MARKS = /^[\u0E31\u0E33-\u0E3A\u0E47-\u0E4E]+$/;
+  function joinThaiMarks(root) {
+    var spans = root.querySelectorAll('span.ML__text');
+    for (var i = 0; i < spans.length; i++) {
+      var s = spans[i];
+      if (s.childElementCount !== 0 || !THAI_MARKS.test(s.textContent)) continue;
+      var prev = s.previousElementSibling;
+      // ข้ามชิ้นที่ว่างแล้ว และเคอร์เซอร์ (ML__text-caret)
+      while (prev && (prev.classList.contains('ML__text-caret') || (prev.classList.contains('ML__text') && prev.textContent === ''))) {
+        prev = prev.previousElementSibling;
+      }
+      if (!prev || !prev.classList.contains('ML__text') || prev.childElementCount !== 0) continue;
+      prev.textContent += s.textContent;
+      s.textContent = '';
+    }
   }
 
   function updateTextModeButton() {

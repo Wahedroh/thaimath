@@ -113,8 +113,8 @@ kbd {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--bg);
-  /* ข้อความในโหมดข้อความ (\text) ใช้ฟอนต์ที่มีอักษรไทย เพื่อให้สระและวรรณยุกต์วางถูกที่ */
-  --text-font-family: var(--thai);
+  /* ข้อความในโหมดข้อความ (\text) ใช้ TH Sarabun New ถ้าเครื่องไม่มี ใช้ฟอนต์ไทยตัวถัดไป */
+  --text-font-family: "TH Sarabun New", var(--thai);
 }
 .mf-host math-field:focus-within { border-color: var(--accent); }
 .mf-host math-field::part(virtual-keyboard-toggle) { display: none; }

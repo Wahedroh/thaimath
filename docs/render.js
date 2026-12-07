@@ -13,7 +13,7 @@
   'use strict';
 
   // ฟอนต์ของข้อความใน \text{} (มีอักษรไทย) ตัวแรกที่มีในเครื่องจะถูกใช้
-  var TEXT_FONTS = 'Thonburi, "TH Sarabun New", Sarabun, "Noto Sans Thai", "Leelawadee UI", sans-serif';
+  var TEXT_FONTS = '"TH Sarabun New", Thonburi, Sarabun, "Noto Sans Thai", "Leelawadee UI", sans-serif';
   var PX_PER_PT = 8;   // ความละเอียดของรูป: 8 พิกเซลต่อ point = 576 dpi พิมพ์ออกมาคมชัด
   var PAD_PT = 0.5;    // ขอบว่างรอบสมการ กันเส้นขอบตัวอักษรถูกตัด
 
