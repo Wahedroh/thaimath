@@ -24,7 +24,44 @@
     return global.MathJax.startup.promise;
   }
 
+  // ห่ออักษรไทยที่อยู่นอก \text{...} ด้วย \text{} ให้เป็นตัวตรงและวาดทั้งคำ (สระ/วรรณยุกต์ไม่ลอย)
+  var TEXT_CMDS = /^\\(text|textrm|textbf|textit|textsf|texttt|textnormal|mbox)\s*\{/;
+  function wrapThai(latex) {
+    var out = '';
+    var i = 0;
+    while (i < latex.length) {
+      var m = latex.charAt(i) === '\\' ? TEXT_CMDS.exec(latex.slice(i)) : null;
+      if (m) {
+        // คัดลอกคำสั่งข้อความทั้งกลุ่มตามเดิม
+        var j = i + m[0].length;
+        var depth = 1;
+        while (j < latex.length && depth > 0) {
+          var c = latex.charAt(j);
+          if (c === '\\') { j += 2; continue; }
+          if (c === '{') depth++;
+          else if (c === '}') depth--;
+          j++;
+        }
+        out += latex.slice(i, j);
+        i = j;
+      } else if (latex.charAt(i) === '\\') {
+        out += latex.slice(i, i + 2);
+        i += 2;
+      } else if (/[\u0E00-\u0E7F]/.test(latex.charAt(i))) {
+        var k = i;
+        while (k < latex.length && /[\u0E00-\u0E7F]/.test(latex.charAt(k))) k++;
+        out += '\\text{' + latex.slice(i, k) + '}';
+        i = k;
+      } else {
+        out += latex.charAt(i);
+        i++;
+      }
+    }
+    return out;
+  }
+
   function toSvg(latex, display) {
+    latex = wrapThai(latex);
     var container = global.MathJax.tex2svg(latex, { display: !!display, family: TEXT_FONTS });
     var svg = container.querySelector('svg');
     var err = svg && svg.querySelector('[data-mml-node="merror"]');
@@ -93,5 +130,5 @@
     });
   }
 
-  global.ThaiMathRender = { render: render, TEXT_FONTS: TEXT_FONTS };
+  global.ThaiMathRender = { render: render, wrapThai: wrapThai, TEXT_FONTS: TEXT_FONTS };
 })(typeof window !== 'undefined' ? window : globalThis);

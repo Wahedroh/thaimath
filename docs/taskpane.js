@@ -65,10 +65,23 @@
     $('mfHost').appendChild(mf);
     mf.addEventListener('mode-change', updateTextModeButton);
     mf.addEventListener('focus', updateTextModeButton);
+    mf.addEventListener('beforeinput', thaiToTextMode, true);
     if (mf.shadowRoot && window.MutationObserver) {
       new MutationObserver(function () { joinThaiMarks(mf.shadowRoot); })
         .observe(mf.shadowRoot, { childList: true, subtree: true, characterData: true });
     }
+  }
+
+  // พิมพ์อักษรไทยในโหมดสมการ: เปลี่ยนเป็นโหมดข้อความให้เอง อักษรไทยจะได้เป็นตัวตรงและอยู่ใน \text{}
+  // (ถ้าไม่เปลี่ยน อักษรไทยแต่ละตัวจะกลายเป็นตัวแปรตัวเอียง และวรรณยุกต์แยกจากพยัญชนะ)
+  var THAI_CHAR = /[\u0E00-\u0E7F]/;
+  function thaiToTextMode(e) {
+    if (mf.mode !== 'math' || e.inputType !== 'insertText' || !e.data || !THAI_CHAR.test(e.data)) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    mf.executeCommand(['switchMode', 'text']);
+    mf.insert(e.data, { mode: 'text', focus: true });
+    updateTextModeButton();
   }
 
   // MathLive วาดอักษรในโหมดข้อความเป็นชิ้นละ 1 ตัว แต่ WebKit (Word for Mac) ไม่รวมสระบน/ล่าง
