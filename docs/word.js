@@ -57,7 +57,7 @@
   }
 
   function sdtPr(tag) {
-    return '<w:sdtPr><w:alias w:val="ThaiMath"/><w:tag w:val="' + tag + '"/><w:id w:val="' + numId() + '"/></w:sdtPr>';
+    return '<w:sdtPr><w:alias w:val="WahedType"/><w:tag w:val="' + tag + '"/><w:id w:val="' + numId() + '"/></w:sdtPr>';
   }
 
   // รูปสมการแบบ inline (อยู่ในบรรทัดข้อความ)
@@ -72,7 +72,7 @@
     var rPr = lowerToBaseline && img.depthPt > 0 ? '<w:rPr><w:position w:val="' + (-Math.round(img.depthPt * 2)) + '"/></w:rPr>' : '';
     return '<w:r>' + rPr + '<w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">' +
       '<wp:extent cx="' + cx + '" cy="' + cy + '"/><wp:effectExtent l="0" t="0" r="0" b="0"/>' +
-      '<wp:docPr id="' + pid + '" name="ThaiMath ' + pid + '" descr="' + descr + '"/>' +
+      '<wp:docPr id="' + pid + '" name="WahedType ' + pid + '" descr="' + descr + '"/>' +
       '<wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
       '<a:graphic><a:graphicData uri="' + PIC + '"><pic:pic>' +
       '<pic:nvPicPr><pic:cNvPr id="0" name="thaimath.png" descr="' + descr + '"/><pic:cNvPicPr/></pic:nvPicPr>' +

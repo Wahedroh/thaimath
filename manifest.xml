@@ -10,11 +10,11 @@
            xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
            xsi:type="TaskPaneApp">
   <Id>c801311b-c1de-4894-902d-c1a0aef5b854</Id>
-  <Version>1.0.0.0</Version>
-  <ProviderName>ThaiMath</ProviderName>
+  <Version>1.0.1.0</Version>
+  <ProviderName>WahedType</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
-  <DisplayName DefaultValue="ThaiMath">
-    <Override Locale="th-TH" Value="ThaiMath"/>
+  <DisplayName DefaultValue="WahedType">
+    <Override Locale="th-TH" Value="WahedType"/>
   </DisplayName>
   <Description DefaultValue="Write and insert math equations as native Word equations, with Thai text support.">
     <Override Locale="th-TH" Value="เขียนและแทรกสมการคณิตศาสตร์เป็นสมการของ Word รองรับข้อความภาษาไทย"/>
@@ -108,7 +108,7 @@
         <bt:Url id="Support.Url" DefaultValue="https://github.com/wahedroh/thaimath"/>
       </bt:Urls>
       <bt:ShortStrings>
-        <bt:String id="Tab.Label" DefaultValue="ThaiMath"/>
+        <bt:String id="Tab.Label" DefaultValue="WahedType"/>
         <bt:String id="Group.Label" DefaultValue="Equations">
           <bt:Override Locale="th-TH" Value="สมการ"/>
         </bt:String>
@@ -118,19 +118,19 @@
         <bt:String id="Renumber.Label" DefaultValue="Renumber Equations">
           <bt:Override Locale="th-TH" Value="เรียงเลขสมการใหม่"/>
         </bt:String>
-        <bt:String id="GetStarted.Title" DefaultValue="ThaiMath is ready">
-          <bt:Override Locale="th-TH" Value="ThaiMath พร้อมใช้งาน"/>
+        <bt:String id="GetStarted.Title" DefaultValue="WahedType is ready">
+          <bt:Override Locale="th-TH" Value="WahedType พร้อมใช้งาน"/>
         </bt:String>
       </bt:ShortStrings>
       <bt:LongStrings>
-        <bt:String id="Open.Tooltip" DefaultValue="Open the ThaiMath panel to write, insert and edit equations.">
-          <bt:Override Locale="th-TH" Value="เปิดแผง ThaiMath เพื่อเขียน แทรก และแก้ไขสมการ"/>
+        <bt:String id="Open.Tooltip" DefaultValue="Open the WahedType panel to write, insert and edit equations.">
+          <bt:Override Locale="th-TH" Value="เปิดแผง WahedType เพื่อเขียน แทรก และแก้ไขสมการ"/>
         </bt:String>
         <bt:String id="Renumber.Tooltip" DefaultValue="Renumber all numbered equations (1), (2), ... in document order.">
           <bt:Override Locale="th-TH" Value="เรียงเลขสมการแบบมีเลขกำกับทั้งเอกสารใหม่เป็น (1), (2), ... ตามลำดับ"/>
         </bt:String>
-        <bt:String id="GetStarted.Description" DefaultValue="Open the ThaiMath tab on the ribbon and click Equation Editor.">
-          <bt:Override Locale="th-TH" Value="ไปที่แท็บ ThaiMath บน Ribbon แล้วคลิก ตัวแก้ไขสมการ"/>
+        <bt:String id="GetStarted.Description" DefaultValue="Open the WahedType tab on the ribbon and click Equation Editor.">
+          <bt:Override Locale="th-TH" Value="ไปที่แท็บ WahedType บน Ribbon แล้วคลิก ตัวแก้ไขสมการ"/>
         </bt:String>
       </bt:LongStrings>
     </Resources>

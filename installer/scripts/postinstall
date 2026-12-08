@@ -29,21 +29,21 @@ show_message() {
   # $1 = ข้อความ
   as_user /usr/bin/osascript \
     -e 'on run argv' \
-    -e 'display dialog (item 1 of argv) with title "ThaiMath" buttons {"OK"} default button "OK" giving up after 300' \
+    -e 'display dialog (item 1 of argv) with title "WahedType" buttons {"OK"} default button "OK" giving up after 300' \
     -e 'end run' "$1" >/dev/null 2>&1
 }
 
 fallback() {
   # $1 = เหตุผล (บันทึกใน log)
   log "fallback: $1"
-  show_message "ติดตั้งไฟล์ ThaiMath แล้ว แต่ยังเพิ่มปลั๊กอินเข้า Word ให้อัตโนมัติไม่ได้ ($1)
+  show_message "ติดตั้งไฟล์ WahedType แล้ว แต่ยังเพิ่มปลั๊กอินเข้า Word ให้อัตโนมัติไม่ได้ ($1)
 
 ขั้นตอนต่อไป:
 1. เปิด Microsoft Word 1 ครั้ง แล้วปิด (⌘Q)
 2. ดับเบิลคลิกไฟล์ install.command ในหน้าต่าง Finder ที่เปิดขึ้น
 3. ถ้า macOS ถามว่า Terminal ขอเข้าถึงข้อมูลของแอปอื่น ให้กด Allow
 
-ThaiMath was installed, but it could not be added to Word automatically. Open Word once, quit it, then double-click install.command."
+WahedType was installed, but it could not be added to Word automatically. Open Word once, quit it, then double-click install.command."
   as_user /usr/bin/open -R "$SUPPORT_DIR/install.command" >/dev/null 2>&1
   exit 0
 }
@@ -82,11 +82,11 @@ if as_user /bin/mkdir -p "$WEF_DIR" >>"$LOG" 2>&1 &&
    as_user /bin/cp "$MANIFEST" "$WEF_DIR/$TARGET_NAME" >>"$LOG" 2>&1 &&
    as_user /usr/bin/cmp -s "$MANIFEST" "$WEF_DIR/$TARGET_NAME"; then
   log "copied manifest to $WEF_DIR/$TARGET_NAME"
-  show_message "ติดตั้ง ThaiMath เรียบร้อย
+  show_message "ติดตั้ง WahedType เรียบร้อย
 
-ปิด Word ให้สนิท (⌘Q) แล้วเปิดใหม่ จากนั้นไปที่แท็บ Home ▸ Add-ins แล้วเลือก ThaiMath
+ปิด Word ให้สนิท (⌘Q) แล้วเปิดใหม่ จากนั้นไปที่แท็บ Home ▸ Add-ins แล้วเลือก WahedType
 
-ThaiMath is installed. Quit Word completely (⌘Q) and open it again, then choose Home ▸ Add-ins ▸ ThaiMath."
+WahedType is installed. Quit Word completely (⌘Q) and open it again, then choose Home ▸ Add-ins ▸ WahedType."
   exit 0
 fi
 

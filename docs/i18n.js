@@ -8,7 +8,7 @@
 
   var STRINGS = {
     th: {
-      appTitle: 'ThaiMath',
+      appTitle: 'WahedType',
       langButton: 'EN',
       langButtonTitle: 'Switch to English',
       tab_structures: 'โครงสร้าง',
@@ -39,7 +39,7 @@
       empty: 'ยังไม่มีสมการให้แทรก',
       inserted: 'แทรกสมการแล้ว',
       updated: 'อัปเดตสมการแล้ว',
-      noSelection: 'ไม่พบสมการ ThaiMath ตรงตำแหน่งเคอร์เซอร์ คลิกที่สมการในเอกสารก่อน',
+      noSelection: 'ไม่พบสมการ WahedType ตรงตำแหน่งเคอร์เซอร์ คลิกที่สมการในเอกสารก่อน',
       loadedFromStore: 'เปิดสมการเพื่อแก้ไขแล้ว',
       loadedFromOmml: 'เปิดสมการแล้ว (แปลงจากสมการในเอกสาร เพราะไม่พบโค้ดเดิม ตรวจความถูกต้องก่อนอัปเดต)',
       canceled: 'ยกเลิกการแก้ไขแล้ว',
@@ -51,7 +51,7 @@
       latexNotFound: 'ไม่พบโค้ดของสมการนี้ (ข้อความแทนรูปถูกลบหรือแก้ไป) จึงเปิดแก้ไขไม่ได้'
     },
     en: {
-      appTitle: 'ThaiMath',
+      appTitle: 'WahedType',
       langButton: 'ไทย',
       langButtonTitle: 'เปลี่ยนเป็นภาษาไทย',
       tab_structures: 'Structures',
@@ -82,7 +82,7 @@
       empty: 'There is no equation to insert',
       inserted: 'Equation inserted',
       updated: 'Equation updated',
-      noSelection: 'No ThaiMath equation at the cursor. Click an equation in the document first.',
+      noSelection: 'No WahedType equation at the cursor. Click an equation in the document first.',
       loadedFromStore: 'Equation opened for editing',
       loadedFromOmml: 'Equation opened (rebuilt from the document because its original code was not found; check it before updating)',
       canceled: 'Editing canceled',

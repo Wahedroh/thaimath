@@ -21,7 +21,7 @@ finish() {
   exit "$1"
 }
 
-echo "=== ThaiMath uninstaller ==="
+echo "=== WahedType uninstaller ==="
 echo
 
 if pgrep -x "Microsoft Word" >/dev/null 2>&1; then
@@ -56,5 +56,5 @@ if [ -d "$SUPPORT_DIR" ] || pkgutil --pkg-info "$PKG_ID" >/dev/null 2>&1; then
 fi
 
 echo
-echo "✓ ถอนการติดตั้ง ThaiMath เรียบร้อย / ThaiMath has been uninstalled."
+echo "✓ ถอนการติดตั้ง WahedType เรียบร้อย / WahedType has been uninstalled."
 finish 0

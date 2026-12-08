@@ -19,7 +19,7 @@ finish() {
   exit "$1"
 }
 
-echo "=== ThaiMath installer ==="
+echo "=== WahedType installer ==="
 echo
 
 if [ ! -f "$MANIFEST" ]; then
@@ -44,8 +44,8 @@ if mkdir -p "$WEF_DIR" && cp "$MANIFEST" "$WEF_DIR/$TARGET_NAME" && cmp -s "$MAN
   echo "✓ ติดตั้งเรียบร้อย / Installed:"
   echo "  $WEF_DIR/$TARGET_NAME"
   echo
-  echo "ขั้นต่อไป: ปิด Word (⌘Q) เปิดใหม่ แล้วไปที่ Home ▸ Add-ins ▸ ThaiMath"
-  echo "Next: quit Word (⌘Q), open it again, then Home ▸ Add-ins ▸ ThaiMath"
+  echo "ขั้นต่อไป: ปิด Word (⌘Q) เปิดใหม่ แล้วไปที่ Home ▸ Add-ins ▸ WahedType"
+  echo "Next: quit Word (⌘Q), open it again, then Home ▸ Add-ins ▸ WahedType"
   finish 0
 fi
 

@@ -4,8 +4,8 @@
 # ต้องรันบน Mac (ใช้คำสั่ง pkgbuild ที่มากับ macOS)
 #
 # วิธีใช้:   bash installer/build-pkg.sh 1.0.0
-# ผลลัพธ์:   installer/dist/ThaiMath-1.0.0.pkg
-#            installer/dist/ThaiMath-1.0.0-tools.zip  (install.command, uninstall.command, manifest.xml)
+# ผลลัพธ์:   installer/dist/WahedType-1.0.0.pkg
+#            installer/dist/WahedType-1.0.0-tools.zip  (install.command, uninstall.command, manifest.xml)
 
 set -euo pipefail
 
@@ -39,7 +39,7 @@ chmod 755 "$BUILD/scripts/postinstall"
 xattr -cr "$ROOT" "$BUILD/scripts" 2>/dev/null || true
 
 echo "3) สร้าง .pkg"
-PKG="$DIST/ThaiMath-$VERSION.pkg"
+PKG="$DIST/WahedType-$VERSION.pkg"
 rm -f "$PKG"
 pkgbuild \
   --root "$ROOT" \
@@ -50,10 +50,10 @@ pkgbuild \
   "$PKG"
 
 echo "4) สร้าง .zip สำรอง (สำหรับติดตั้งเองและถอนการติดตั้ง)"
-ZIP_DIR="$BUILD/ThaiMath-$VERSION-tools"
+ZIP_DIR="$BUILD/WahedType-$VERSION-tools"
 mkdir -p "$ZIP_DIR"
 cp "$APP_DIR/manifest.xml" "$APP_DIR/install.command" "$APP_DIR/uninstall.command" "$ZIP_DIR/"
-ZIP="$DIST/ThaiMath-$VERSION-tools.zip"
+ZIP="$DIST/WahedType-$VERSION-tools.zip"
 rm -f "$ZIP"
 # ditto เก็บสิทธิ์ให้รันได้ (executable) ของไฟล์ .command ไว้ใน zip
 ditto -c -k --keepParent "$ZIP_DIR" "$ZIP"
